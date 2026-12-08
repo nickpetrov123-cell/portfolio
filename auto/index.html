@@ -191,14 +191,18 @@ h1,h2,h3{font-weight:700;text-transform:uppercase;letter-spacing:-.02em;line-hei
 .tcard.ic{border:1px solid var(--line);transition:border-color .3s}
 .tcard.ic:hover{border-color:var(--accent)}
 @media (max-width:860px){
- .track-pin{position:static;height:auto;padding-block:70px 20px;overflow:visible}
+ .track-pin{padding-top:66px;gap:18px}
  .track-head{display:block}
- .track-head p{margin-top:12px;white-space:normal}
- .track-bar{display:none}
- .track-row{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:24px;scrollbar-width:none}
- .track-row::-webkit-scrollbar{display:none}
- .tcard{scroll-snap-align:center;height:420px}
+ .track-head p{margin-top:8px;white-space:normal}
+ .track-bar{margin-top:16px}
+ .track-row{gap:14px;padding-inline:24px}
+ .tcard{width:76vw;height:min(54vh,440px);height:min(54svh,440px);padding:22px}
+ .tcard svg{left:22px;top:22px;width:60px;height:60px}
 }
+/* without scripted motion the lane falls back to an ordinary swipeable row */
+html:not(.js-on) .track-pin{position:static;height:auto;padding-block:70px 20px;overflow:visible}
+html:not(.js-on) .track-row{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:24px}
+html:not(.js-on) .tcard{scroll-snap-align:center}
 </style>
 <section class="track" id="services">
  <div class="track-pin">
@@ -406,13 +410,17 @@ h1,h2,h3{font-weight:700;text-transform:uppercase;letter-spacing:-.02em;line-hei
 (function(){
  var U=window.U, clamp=U.clamp;
  var rpm=document.getElementById('rpm'), hero=document.getElementById('top'), heroImg=document.getElementById('heroimg'),
-     ghost=document.getElementById('ghost'), track=document.getElementById('services'), row=document.getElementById('trackrow'), bar=document.getElementById('trackbar'), dist=0,
+     ghost=document.getElementById('ghost'), track=document.getElementById('services'), row=document.getElementById('trackrow'), bar=document.getElementById('trackbar'), dist=0, lastW=0,
      steps=document.getElementById('steps'), lis=[].slice.call(steps.querySelectorAll('li')),
      band=document.getElementById('band'), bandImg=document.getElementById('bandimg');
  U.resize=function(vh,vw,wide){
   // the lane is as tall as the distance the cards have to travel sideways
-  if(wide && !U.reduce){row.style.transform='';dist=Math.max(0,row.scrollWidth-vw);track.style.height=(vh+dist)+'px'}
-  else{dist=0;track.style.height='';row.style.transform=''}
+  if(U.reduce){dist=0;track.style.height='';row.style.transform='';return}
+  // phones fire resize whenever the address bar slides away; only re-measure when the width really changed
+  if(!wide && dist && vw===lastW) return;
+  lastW=vw; row.style.transform='';
+  var last=row.lastElementChild, pad=parseFloat(getComputedStyle(row).paddingLeft)||24;
+  dist=Math.max(0,last.offsetLeft+last.offsetWidth+pad-vw); track.style.height=(vh+dist)+'px';
  };
  U.frame=function(vh,vw,wide){
   var doc=document.documentElement;
