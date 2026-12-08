@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ипотечный калькулятор — ЖК «Притока»</title>
+<meta name="description" content="Рассчитайте ежемесячный платёж по семейной ипотеке, стандартной программе или рассрочке.">
+<meta property="og:title" content="Ипотечный калькулятор — ЖК «Притока»">
+<meta property="og:description" content="Рассчитайте ежемесячный платёж по семейной ипотеке, стандартной программе или рассрочке.">
+<meta property="og:image" content="img/zhk-hero.webp">
+<meta name="theme-color" content="#F7F8F6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect x='3' y='2' width='8' height='15' fill='%23B24E2C'/%3E%3Crect x='15' y='2' width='8' height='15' fill='%23B24E2C'/%3E%3Cpath d='M1 22c3-3 5-3 8 0s5 3 8 0 5-3 8 0' fill='none' stroke='%231B2225' stroke-width='2.2'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js-on')</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="index.html" aria-label="Притока — на главную"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="2" width="8" height="15" fill="#B24E2C"/><rect x="15" y="2" width="8" height="15" fill="#B24E2C"/><path d="M1 22c3-3 5-3 8 0s5 3 8 0 5-3 8 0" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Притока</a>
+<nav class="nav" id="nav" aria-label="Основное меню"><a href="index.html">О проекте</a><a href="flats.html">Квартиры</a><a href="location.html">Расположение</a><a href="progress.html">Ход строительства</a><a href="mortgage.html" aria-current="page">Ипотека</a><div class="m-extra"><a href="tel:+78005550142">8 800 555-01-42</a><a class="btn fill" href="#" data-quiz>Подобрать квартиру</a></div></nav>
+<a class="tel" href="tel:+78005550142">8 800 555-01-42</a>
+<a class="btn fill sm" href="#" data-quiz>Подобрать квартиру</a>
+<button class="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</div></header>
+<main id="main">
+<div class="wrap phead">
+ <p class="crumbs"><a href="index.html">Притока</a> / Ипотека</p>
+ <h1>Ипотека и рассрочка</h1>
+ <p class="lead">Передвигайте ползунки: платёж пересчитывается сразу. Работаем с семью банками, одобрение приходит за один день.</p>
+</div>
+
+<div class="wrap" style="padding-bottom:clamp(64px,9vw,120px)">
+ <div class="calc">
+  <div class="calc-in">
+   <div class="rng">
+    <div class="top"><label for="m-price"><span>Стоимость квартиры</span></label><b id="o-price"></b></div>
+    <input type="range" id="m-price" min="4" max="14" step="0.05" value="6.5">
+    <div class="lim"><span>4 млн ₽</span><span>14 млн ₽</span></div>
+   </div>
+   <div class="rng">
+    <div class="top"><label for="m-down"><span>Первый взнос</span></label><b id="o-down"></b></div>
+    <input type="range" id="m-down" min="20" max="80" step="1" value="20">
+    <div class="lim"><span>20%</span><span>80%</span></div>
+   </div>
+   <div class="rng">
+    <div class="top"><label for="m-years"><span>Срок</span></label><b id="o-years"></b></div>
+    <input type="range" id="m-years" min="1" max="30" step="1" value="25">
+    <div class="lim"><span>1 год</span><span>30 лет</span></div>
+   </div>
+   <fieldset style="border:0;padding:0;margin:0">
+    <legend style="padding:0;margin-bottom:10px;color:var(--ink2);font-size:15px">Программа</legend>
+    <div class="progs" id="progs">
+     <label class="prog"><input type="radio" name="prog" value="6" data-max="30" checked><span>Семейная ипотека<small>Для семей с детьми, сумма кредита до 6 млн ₽</small></span><b>6%</b></label>
+     <label class="prog"><input type="radio" name="prog" value="17.9" data-max="30"><span>Стандартная<small>Без ограничений по сумме и составу семьи</small></span><b>17,9%</b></label>
+     <label class="prog"><input type="radio" name="prog" value="0" data-max="2"><span>Рассрочка от застройщика<small>Без банка и переплаты, срок до 2 лет</small></span><b>0%</b></label>
+    </div>
+   </fieldset>
+  </div>
+
+  <div class="calc-out" aria-live="polite">
+   <p style="color:#BCD0CE">Ежемесячный платёж</p>
+   <p class="pay"><span id="o-pay"></span></p>
+   <dl>
+    <dt>Сумма кредита</dt><dd id="o-sum"></dd>
+    <dt>Переплата за весь срок</dt><dd id="o-over"></dd>
+    <dt>Нужный доход семьи</dt><dd id="o-inc"></dd>
+   </dl>
+   <div class="chart" id="chart" role="img" aria-label="Доля процентов и основного долга в платежах по годам"></div>
+   <div class="chart-leg"><span>проценты</span><span>основной долг</span></div>
+   <p id="o-warn" style="margin-top:14px;font-size:14.5px;color:#FFD9A8" hidden></p>
+   <a class="btn light" href="index.html#visit">Получить расчёт от банка</a>
+  </div>
+ </div>
+ <p class="note">Расчёт предварительный и не является офертой. Ставки и условия программ на демо-сайте условные; точный платёж банк называет после одобрения заявки. Нужный доход посчитан так, чтобы платёж не превышал 45% дохода.</p>
+</div>
+
+</main>
+<footer class="ftr"><div class="wrap">
+<div class="ftr-grid">
+<div><a class="logo" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="2" width="8" height="15" fill="#B24E2C"/><rect x="15" y="2" width="8" height="15" fill="#B24E2C"/><path d="M1 22c3-3 5-3 8 0s5 3 8 0 5-3 8 0" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Притока</a><p>Жилой комплекс на набережной.<br>Два корпуса, 168 квартир.</p></div>
+<div><h4>Разделы</h4><ul><li><a href="index.html">О проекте</a></li><li><a href="flats.html">Квартиры</a></li><li><a href="location.html">Расположение</a></li><li><a href="progress.html">Ход строительства</a></li><li><a href="mortgage.html">Ипотека</a></li></ul></div>
+<div><h4>Офис продаж</h4><ul><li>Набережная Притоки, 12</li><li>Ежедневно с 9:00 до 20:00</li><li><a href="tel:+78005550142">8 800 555-01-42</a></li><li><a href="mailto:sales@pritoka.example">sales@pritoka.example</a></li></ul></div>
+<div><h4>Документы</h4><ul><li><a href="#">Проектная декларация</a></li><li><a href="#">Разрешение на строительство</a></li><li><a href="#">Политика конфиденциальности</a></li></ul></div>
+</div>
+<p class="ftr-note"><span>© 2026 ЖК «Притока». Демонстрационный сайт: комплекс, цены и адреса вымышлены.</span><span>Застройщик: ООО «Притока Девелопмент»</span></p>
+</div></footer>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/mortgage.js"></script>
+</body>
+</html>

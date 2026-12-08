@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Опора — мебель из массива дуба</title>
+<meta name="description" content="Стулья, столы, комоды и кровати из массива дуба. Делаем в своей мастерской, доставляем по России.">
+<meta property="og:title" content="Опора — мебель из массива дуба">
+<meta property="og:description" content="Стулья, столы, комоды и кровати из массива дуба. Делаем в своей мастерской, доставляем по России.">
+<meta property="og:image" content="img/shop-hero.webp">
+<meta name="theme-color" content="#EFEAE5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 21V9a8 8 0 0116 0v12' fill='none' stroke='%23B07A43' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M4 14h16' stroke='%2327211C' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/shop.css">
+<script>document.documentElement.classList.add('js-on')</script>
+</head>
+<body data-page="home">
+<a class="skip" href="#main">К содержанию</a>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="index.html" aria-label="Опора — на главную"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9a8 8 0 0116 0v12" fill="none" stroke="#B07A43" stroke-width="3" stroke-linecap="round"/><path d="M4 14h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Опора</a>
+<nav class="nav" id="nav" aria-label="Основное меню"><a href="catalog.html">Каталог</a><a href="index.html#rooms">Комнаты</a><a href="index.html#workshop">Мастерская</a><a href="index.html#terms">Доставка</a></nav>
+<div class="hdr-r">
+<a class="tel" href="tel:+78005550177">8 800 555-01-77</a>
+<a class="cartbtn" href="cart.html"><span>Корзина</span><b>0</b></a>
+<button class="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</div>
+</div></header>
+<main id="main">
+<section class="hero">
+ <img src="img/shop-hero.webp" alt="Светлая комната с дубовым креслом, круглым столом и двумя стульями" width="1536" height="1024" fetchpriority="high">
+ <div class="wrap">
+  <h1>Мебель, на которую можно опереться</h1>
+  <p class="lead">Делаем стулья, столы и комоды из массива дуба в своей мастерской. Скруглённые края, масло вместо лака, гарантия пять лет.</p>
+  <div class="hero-cta"><a class="btn" href="catalog.html">Смотреть каталог</a><a class="btn ghost" href="#rooms">Собрать комнату</a></div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap">
+  <h2 class="rv">Что ищете?</h2>
+  <div class="cats">
+   <a class="cat rv" href="catalog.html?cat=seat"><img src="img/shop-armchair.webp" alt="" width="1000" height="1000" loading="lazy"><span>Стулья и кресла</span><small>от 11 200 ₽</small></a>
+   <a class="cat rv" href="catalog.html?cat=table"><img src="img/shop-table-dining.webp" alt="" width="1000" height="1000" loading="lazy"><span>Столы</span><small>от 27 500 ₽</small></a>
+   <a class="cat rv" href="catalog.html?cat=store"><img src="img/shop-sideboard.webp" alt="" width="1000" height="1000" loading="lazy"><span>Хранение</span><small>от 18 300 ₽</small></a>
+   <a class="cat rv" href="catalog.html?cat=bed"><img src="img/shop-bed.webp" alt="" width="1000" height="1000" loading="lazy"><span>Спальня и прихожая</span><small>от 21 700 ₽</small></a>
+  </div>
+ </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+ <div class="wrap">
+  <div class="row-between rv"><h2>Чаще всего покупают</h2><a class="btn ghost sm" href="catalog.html">Весь каталог</a></div>
+  <div class="grid" id="hits" style="margin-top:clamp(24px,3vw,40px)"></div>
+ </div>
+</section>
+
+<section class="sec rooms" id="rooms">
+ <div class="wrap">
+  <h2 class="rv">Соберите комнату целиком</h2>
+  <p class="lead rv" style="margin-top:14px">Нажмите на точку на фотографии, чтобы увидеть предмет и цену.</p>
+  <div class="tabs" id="look-tabs" role="tablist" aria-label="Комната"></div>
+  <div class="look">
+   <div class="look-pic" id="look-pic"></div>
+   <div>
+    <div class="look-list" id="look-list"></div>
+    <div class="look-sum"><b id="look-sum" class="num"></b><button type="button" class="btn" id="look-all">Добавить всё в корзину</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="workshop">
+ <div class="wrap story">
+  <img class="rv" src="img/shop-workshop.webp" alt="Мастер шлифует скруглённую деталь дубового стула на верстаке" width="1536" height="1024" loading="lazy">
+  <div>
+   <h2 class="rv">Каждую деталь шлифуем руками</h2>
+   <p class="lead rv" style="margin-top:16px">В мастерской работают одиннадцать человек. Дуб сушим сами, поэтому столешницы не ведёт и стулья не скрипят.</p>
+   <ul class="rv">
+    <li><b>Дуб</b><span>Массив из Адыгеи, камерная сушка до 8% влажности.</span></li>
+    <li><b>Соединения</b><span>Шип и паз на клею, без саморезов в несущих узлах.</span></li>
+    <li><b>Покрытие</b><span>Масло с твёрдым воском. Царапину можно зашлифовать и промаслить дома.</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="terms" style="padding-top:0">
+ <div class="wrap">
+  <h2 class="rv">Доставка, оплата, гарантия</h2>
+  <div class="terms">
+   <div class="term rv"><b>3 дня</b><p>Везём по городу то, что есть в наличии. От 80 000 ₽ бесплатно, с подъёмом и сборкой. В регионы отправляем транспортной компанией в жёсткой обрешётке.</p></div>
+   <div class="term rv"><b>При получении</b><p>Платите курьеру картой или наличными после осмотра. Для организаций выставляем счёт. Мебель под заказ: предоплата 30%.</p></div>
+   <div class="term rv"><b>5 лет</b><p>Гарантия на каркас и соединения. В течение 14 дней мебель можно вернуть, если она не подошла.</p></div>
+  </div>
+ </div>
+</section>
+
+</main>
+<footer class="ftr"><div class="wrap">
+<div class="ftr-grid">
+<div><a class="logo" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9a8 8 0 0116 0v12" fill="none" stroke="#B07A43" stroke-width="3" stroke-linecap="round"/><path d="M4 14h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Опора</a><p>Мебель из массива дуба.<br>Своя мастерская с 2014 года.</p></div>
+<div><h4>Каталог</h4><ul><li><a href="catalog.html?cat=seat">Стулья и кресла</a></li><li><a href="catalog.html?cat=table">Столы</a></li><li><a href="catalog.html?cat=store">Хранение</a></li><li><a href="catalog.html?cat=bed">Спальня и прихожая</a></li></ul></div>
+<div><h4>Покупателям</h4><ul><li><a href="index.html#terms">Доставка и оплата</a></li><li><a href="index.html#terms">Гарантия и возврат</a></li><li><a href="index.html#workshop">О мастерской</a></li></ul></div>
+<div><h4>Шоурум</h4><ul><li>ул. Столярная, 8</li><li>Ежедневно с 10:00 до 20:00</li><li><a href="tel:+78005550177">8 800 555-01-77</a></li><li><a href="mailto:hello@opora.example">hello@opora.example</a></li></ul></div>
+</div>
+<p class="ftr-note">© 2026 «Опора». Демонстрационный сайт: магазин, цены и адреса вымышлены.</p>
+</div></footer>
+<script src="js/data.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>

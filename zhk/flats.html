@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Квартиры и цены — ЖК «Притока»</title>
+<meta name="description" content="Выберите этаж на фасаде, посмотрите план и подберите квартиру по цене и площади.">
+<meta property="og:title" content="Квартиры и цены — ЖК «Притока»">
+<meta property="og:description" content="Выберите этаж на фасаде, посмотрите план и подберите квартиру по цене и площади.">
+<meta property="og:image" content="img/zhk-hero.webp">
+<meta name="theme-color" content="#F7F8F6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect x='3' y='2' width='8' height='15' fill='%23B24E2C'/%3E%3Crect x='15' y='2' width='8' height='15' fill='%23B24E2C'/%3E%3Cpath d='M1 22c3-3 5-3 8 0s5 3 8 0 5-3 8 0' fill='none' stroke='%231B2225' stroke-width='2.2'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js-on')</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="index.html" aria-label="Притока — на главную"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="2" width="8" height="15" fill="#B24E2C"/><rect x="15" y="2" width="8" height="15" fill="#B24E2C"/><path d="M1 22c3-3 5-3 8 0s5 3 8 0 5-3 8 0" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Притока</a>
+<nav class="nav" id="nav" aria-label="Основное меню"><a href="index.html">О проекте</a><a href="flats.html" aria-current="page">Квартиры</a><a href="location.html">Расположение</a><a href="progress.html">Ход строительства</a><a href="mortgage.html">Ипотека</a><div class="m-extra"><a href="tel:+78005550142">8 800 555-01-42</a><a class="btn fill" href="#" data-quiz>Подобрать квартиру</a></div></nav>
+<a class="tel" href="tel:+78005550142">8 800 555-01-42</a>
+<a class="btn fill sm" href="#" data-quiz>Подобрать квартиру</a>
+<button class="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</div></header>
+<main id="main">
+<div class="wrap phead">
+ <p class="crumbs"><a href="index.html">Притока</a> / Квартиры</p>
+ <h1>Квартиры и цены</h1>
+ <p class="lead">Корпус 1, 84 квартиры. Выберите этаж на фасаде или откройте список. Цены включают отделку и кухню.</p>
+</div>
+
+<div class="wrap" style="padding-bottom:clamp(64px,9vw,120px)">
+ <div class="filters" role="group" aria-label="Фильтр квартир">
+  <div>
+   <div class="f-lbl">Комнат</div>
+   <div class="chips" id="f-rooms">
+    <button type="button" class="chip" data-r="0" aria-pressed="false">Студия</button>
+    <button type="button" class="chip" data-r="1" aria-pressed="false">1</button>
+    <button type="button" class="chip" data-r="2" aria-pressed="false">2</button>
+    <button type="button" class="chip" data-r="3" aria-pressed="false">3</button>
+   </div>
+  </div>
+  <div>
+   <label class="f-lbl" for="f-price">Цена <b id="v-price">до 14,00 млн ₽</b></label>
+   <input type="range" id="f-price" min="4.5" max="14" step="0.25" value="14">
+  </div>
+  <div>
+   <label class="f-lbl" for="f-area">Площадь <b id="v-area">от 25 м²</b></label>
+   <input type="range" id="f-area" min="25" max="85" step="1" value="25">
+  </div>
+  <div>
+   <label class="f-lbl" for="f-floor">Этаж <b id="v-floor">с 2 этажа</b></label>
+   <input type="range" id="f-floor" min="2" max="15" step="1" value="2">
+  </div>
+  <div>
+   <label class="check"><input type="checkbox" id="f-free"> Только свободные</label>
+   <label class="check"><input type="checkbox" id="f-fav"> Избранное (0)</label>
+  </div>
+ </div>
+
+ <div class="fl-bar">
+  <p class="found" id="found" aria-live="polite"></p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+   <button type="button" class="link" id="f-reset" style="border:0;background:none;text-decoration:underline">Сбросить фильтр</button>
+   <div class="seg" id="f-view" role="group" aria-label="Вид">
+    <button type="button" data-v="facade" aria-pressed="true">На фасаде</button>
+    <button type="button" data-v="list" aria-pressed="false">Списком</button>
+   </div>
+  </div>
+ </div>
+
+ <div id="view-facade" class="pick">
+  <div class="facade">
+   <div class="facade-in">
+    <img src="img/zhk-facade.webp" alt="Фасад первого корпуса" width="1024" height="1536">
+    <div class="floors" id="floors" role="group" aria-label="Выбор этажа"></div>
+   </div>
+   <p class="facade-cap">Слева номер этажа, справа число подходящих квартир. Затемнённые этажи не подходят под фильтр.</p>
+  </div>
+  <div class="floorview" id="floorview">
+   <h2 id="fl-title">9 этаж</h2>
+   <p class="sub" id="fl-sub"></p>
+   <div class="fplan" id="fplan"></div>
+   <div class="legend"><span class="status free">Свободна</span><span class="status hold">Бронь</span><span class="status sold">Продана</span></div>
+   <div class="alist" id="alist"></div>
+  </div>
+ </div>
+
+ <div id="view-list" hidden>
+  <div class="tbl-wrap" id="tbl-wrap">
+   <table class="tbl">
+    <thead><tr>
+     <th data-k="id"><button type="button">№</button></th>
+     <th data-k="rooms"><button type="button">Тип</button></th>
+     <th data-k="area" class="r"><button type="button">Площадь</button></th>
+     <th data-k="floor" class="r"><button type="button">Этаж</button></th>
+     <th data-k="view"><button type="button">Вид</button></th>
+     <th data-k="status"><button type="button">Статус</button></th>
+     <th data-k="price" class="r"><button type="button">Цена</button></th>
+     <th data-k="ppm" class="r"><button type="button">За м²</button></th>
+    </tr></thead>
+    <tbody id="tbody"></tbody>
+   </table>
+  </div>
+  <p class="empty" id="empty" hidden>Под такой фильтр квартир нет. Увеличьте цену или сбросьте фильтр.</p>
+ </div>
+ <noscript><p class="empty">Для выбора квартиры включите JavaScript или позвоните: 8 800 555-01-42.</p></noscript>
+</div>
+
+<dialog class="modal" id="flat" aria-labelledby="flat-t">
+ <button class="modal-x" aria-label="Закрыть">×</button>
+ <div class="modal-in" id="flat-in"></div>
+</dialog>
+
+</main>
+<footer class="ftr"><div class="wrap">
+<div class="ftr-grid">
+<div><a class="logo" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="2" width="8" height="15" fill="#B24E2C"/><rect x="15" y="2" width="8" height="15" fill="#B24E2C"/><path d="M1 22c3-3 5-3 8 0s5 3 8 0 5-3 8 0" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Притока</a><p>Жилой комплекс на набережной.<br>Два корпуса, 168 квартир.</p></div>
+<div><h4>Разделы</h4><ul><li><a href="index.html">О проекте</a></li><li><a href="flats.html">Квартиры</a></li><li><a href="location.html">Расположение</a></li><li><a href="progress.html">Ход строительства</a></li><li><a href="mortgage.html">Ипотека</a></li></ul></div>
+<div><h4>Офис продаж</h4><ul><li>Набережная Притоки, 12</li><li>Ежедневно с 9:00 до 20:00</li><li><a href="tel:+78005550142">8 800 555-01-42</a></li><li><a href="mailto:sales@pritoka.example">sales@pritoka.example</a></li></ul></div>
+<div><h4>Документы</h4><ul><li><a href="#">Проектная декларация</a></li><li><a href="#">Разрешение на строительство</a></li><li><a href="#">Политика конфиденциальности</a></li></ul></div>
+</div>
+<p class="ftr-note"><span>© 2026 ЖК «Притока». Демонстрационный сайт: комплекс, цены и адреса вымышлены.</span><span>Застройщик: ООО «Притока Девелопмент»</span></p>
+</div></footer>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/flats.js"></script>
+</body>
+</html>
