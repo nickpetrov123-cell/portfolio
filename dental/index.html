@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мята — стоматология в Москве</title>
+<meta name="claude:search" content="Демо-концепт сайта стоматологической клиники «Мята» на русском языке: главная страница с услугами и ценами, врачами, описанием клиники и формой записи. Светлая палитра белого и мятного, круглая фотография расширяется на весь экран при прокрутке. Одностраничный сайт стоматологии, лендинг медицинской клиники.">
+<meta name="description" content="Стоматология «Мята»: лечение без боли, имплантация, гигиена, брекеты. Запись онлайн.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2716%27 fill=%27%230E3F3C%27/%3E%3Cpath d=%27M8 13 Q16 24 24 13%27 fill=%27none%27 stroke=%27%23A7DED0%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<style>
+/* Plan: white and mint air, deep teal ink, one typeface (Onest) set tight and heavy for headings.
+   Soft 28px corners and circles throughout; the signature move is a round photo that opens to fill the screen. */
+@font-face{font-family:Onest;src:url(fonts/onest-cyrillic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;src:url(fonts/onest-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+20BD,U+2122}
+:root{--bg:#fff;--mist:#EAF5F2;--mint:#A7DED0;--teal:#0E3F3C;--ink:#12302E;--soft:#5A726F;--accent:#17806F;--line:rgba(14,63,60,.14);--fd:Onest,system-ui,sans-serif;--fb:Onest,system-ui,sans-serif;--r-btn:999px;--btn-bg:#0E3F3C;--btn-ink:#fff;--btn-hover:#17806F;--head-ink:#12302E;--head-ink-stuck:#12302E;--head-bg:rgba(255,255,255,.97);--menu-bg:#EAF5F2;--menu-ink:#12302E;--menu-font:600 30px/1.1 Onest,sans-serif;--f-soft:rgba(255,255,255,.72);--f-line:rgba(255,255,255,.35);--f-ink:#fff;--ease:cubic-bezier(.2,.7,.2,1);--r:28px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--fd)}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:var(--r-btn);border:1px solid var(--btn-bg);background:var(--btn-bg);color:var(--btn-ink);font:600 16px/1 var(--fb);text-decoration:none;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
+.btn:hover{background:var(--btn-hover);border-color:var(--btn-hover)}
+.btn:active{transform:scale(.98)}
+.js-on [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
+.js-on [data-reveal].in{opacity:1;transform:none}
+.wipe{overflow:hidden}
+.js-on .wipe img{clip-path:inset(0 0 100% 0);transform:scale(1.14);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1) var(--d,0s),transform 1.9s var(--ease) var(--d,0s)}
+.js-on .wipe[data-wipe=x] img{clip-path:inset(0 100% 0 0)}
+.js-on .wipe.in img{clip-path:inset(0);transform:scale(1)}
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.16em;margin-bottom:-.16em}
+.ch{display:inline-block}
+.js-on [data-split] .ch{transform:translateY(118%);transition:transform 1s var(--ease);transition-delay:calc(var(--c)*16ms)}
+.js-on [data-split].in .ch{transform:none}
+.head{position:fixed;inset:0 0 auto 0;z-index:30;color:var(--head-ink);transition:background .4s var(--ease),box-shadow .4s var(--ease),color .4s var(--ease)}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;transition:height .4s var(--ease)}
+.head.stuck{background:var(--head-bg);color:var(--head-ink-stuck);box-shadow:0 1px 0 var(--line)}
+.head.stuck .wrap{height:66px}
+.logo{text-decoration:none}
+.nav{display:flex;align-items:center;gap:32px}
+.nav a{text-decoration:none;font-size:15.5px;position:relative;padding:6px 0}
+.nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.nav a:not(.btn):hover::after{transform:scaleX(1)}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+.burger{display:none;width:46px;height:46px;border:0;background:none;cursor:pointer;padding:0;color:inherit}
+.burger span{display:block;width:26px;height:2px;background:currentColor;margin:6px auto;transition:transform .35s var(--ease)}
+.form{display:grid;gap:20px}
+.form label{display:grid;gap:8px;font-size:14.5px;color:var(--f-soft)}
+.form input,.form select{width:100%;background:none;border:0;border-bottom:1px solid var(--f-line);color:var(--f-ink);font:400 18px/1.3 var(--fb);padding:8px 0 12px;border-radius:0;transition:border-color .3s}
+.form select option{color:#222}
+.form input::placeholder{color:var(--f-soft);opacity:.6}
+.form input:focus,.form select:focus{outline:none;border-color:var(--accent)}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form .btn{justify-self:start;margin-top:8px}
+.form .fine{font-size:13.5px;color:var(--f-soft)}
+.done{display:none}
+.sent .form{display:none}
+.sent .done{display:block;animation:rise .7s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.demo-note{color:var(--soft);font-size:14px}
+@media (max-width:860px){
+ .burger{display:block}
+ .nav{position:fixed;inset:0;background:var(--menu-bg);color:var(--menu-ink);flex-direction:column;justify-content:center;gap:24px;transform:translateY(-100%);transition:transform .55s var(--ease);z-index:-1}
+ .nav a{font:var(--menu-font)}
+ .nav .btn{font:600 16px/1 var(--fb);min-height:52px;padding:0 28px;margin-top:10px}
+ .menu-open .nav{transform:none}
+ .menu-open .head{color:var(--menu-ink)}
+ .menu-open .burger span:first-child{transform:translateY(4px) rotate(45deg)}
+ .menu-open .burger span:last-child{transform:translateY(-4px) rotate(-45deg)}
+ .form .two{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.03}
+.sec{padding-block:clamp(80px,10vw,150px)}
+.h2{font-size:clamp(36px,4.8vw,70px)}
+.lead{color:var(--soft);max-width:30em;font-size:18px}
+</style>
+</head>
+<body>
+
+<style>
+.logo{font:700 26px/1 Onest,sans-serif;letter-spacing:-.04em;display:flex;align-items:center;gap:9px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px rgba(167,222,208,.35)}
+</style>
+<header class="head" id="head">
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="Мята, на главную"><i></i>Мята</a>
+  <nav class="nav" id="nav" aria-label="Основное меню">
+   <a href="#services">Услуги</a>
+   <a href="#doctors">Врачи</a>
+   <a href="#clinic">Клиника</a>
+   <a href="#contacts">Контакты</a>
+   <a class="btn" href="#book">Записаться</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+ </div>
+</header>
+
+<style>
+.hero{position:relative;min-height:min(100svh,880px);display:flex;align-items:center;overflow:hidden;background:#fff}
+.hero-img{position:absolute;inset:0;will-change:transform}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:left center}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.75) 0%,rgba(255,255,255,0) 16%),linear-gradient(270deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,.92) 30%,rgba(255,255,255,0) 58%)}
+.hero .wrap{position:relative;display:flex;justify-content:flex-end;padding-block:130px 80px}
+.hero-text{width:min(600px,100%)}
+.hero h1{font-size:clamp(38px,4.6vw,70px)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.hero h1 .ln i{display:block;font-style:normal}
+.smile{display:block;width:210px;height:30px;margin-top:18px}
+.smile path{fill:none;stroke:var(--mint);stroke-width:6;stroke-linecap:round;stroke-dasharray:330;stroke-dashoffset:0}
+.hero p{margin-top:22px;font-size:19px;color:var(--soft);max-width:25em}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:34px}
+.hero-cta .tel{font-size:17px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.js-on .hero-img img{transform:scale(1.08);transition:transform 2.4s var(--ease)}
+.js-on .hero h1 .ln i{transform:translateY(108%);transition:transform 1.2s var(--ease)}
+.js-on .hero h1 .ln:nth-child(2) i{transition-delay:.1s}
+.js-on .hero h1 .ln:nth-child(3) i{transition-delay:.2s}
+.js-on .smile path{stroke-dashoffset:330;transition:stroke-dashoffset 1.3s var(--ease) .7s}
+.js-on .hero p,.js-on .hero-cta{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease) .6s,transform 1s var(--ease) .6s}
+.js-on .hero-cta{transition-delay:.75s}
+.js-on.loaded .hero-img img,.js-on.loaded .hero h1 .ln i{transform:none}
+.js-on.loaded .smile path{stroke-dashoffset:0}
+.js-on.loaded .hero p,.js-on.loaded .hero-cta{opacity:1;transform:none}
+@media (max-width:860px){
+ .hero{display:block;min-height:0}
+ .hero-img{position:relative;aspect-ratio:5/4}
+ .hero-img img{object-position:22% center}
+ .hero-img::after{background:linear-gradient(180deg,rgba(255,255,255,.8) 0%,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 80%,#fff 100%)}
+ .hero .wrap{padding-block:22px 54px}
+ .hero p{font-size:17px}
+}
+</style>
+<section class="hero" id="top">
+ <div class="hero-img" id="heroimg"><img src="img/dental-hero.webp" alt="Светлый кабинет с белым стоматологическим креслом у окна" width="1536" height="1024"></div>
+ <div class="wrap">
+  <div class="hero-text">
+   <h1><span class="ln"><i>Стоматология,</i></span><span class="ln"><i>в которую</i></span><span class="ln"><i>не страшно идти</i></span></h1>
+   <svg class="smile" viewBox="0 0 300 44" aria-hidden="true"><path d="M5 6 Q150 62 295 6"/></svg>
+   <p>Лечим под современной анестезией, показываем снимки и план до начала работы и называем окончательную цену заранее.</p>
+   <div class="hero-cta">
+    <a class="btn" href="#book">Записаться на приём</a>
+    <a class="tel" href="tel:+74950000000">+7 (495) 000-00-00</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.facts{background:var(--mist)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.fact{padding:44px 34px;border-left:1px solid var(--line)}
+.fact:first-child{border-left:0;padding-left:0}
+.fact b{display:block;font:600 clamp(48px,6vw,84px)/1 Onest,sans-serif;letter-spacing:-.05em;color:var(--teal)}
+.fact span{display:block;margin-top:10px;color:var(--soft);max-width:15em}
+@media (max-width:860px){.facts .wrap{grid-template-columns:1fr}.fact{padding:26px 0;border-left:0;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:18px}.fact:first-child{border-top:0}.fact b{min-width:1.5em}.fact span{margin:0}}
+</style>
+<section class="facts" aria-label="Коротко о клинике">
+ <div class="wrap">
+  <div class="fact"><b data-count="14">14</b><span>лет работаем по одному адресу</span></div>
+  <div class="fact"><b data-count="6">6</b><span>врачей со стажем от девяти лет</span></div>
+  <div class="fact"><b data-count="3">3</b><span>года гарантии на пломбы и коронки</span></div>
+ </div>
+</section>
+
+<style>
+.lens{height:340vh;background:var(--mist)}
+.lens-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.lens-img{position:absolute;inset:0;will-change:clip-path}
+.lens-img img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.lens-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,63,60,.62) 0%,rgba(14,63,60,.22) 42%,rgba(14,63,60,.74) 100%)}
+.lens h2{position:absolute;left:0;right:0;top:14vh;text-align:center;font-size:clamp(34px,5vw,74px);color:#fff;transition:color .45s var(--ease);padding-inline:24px}
+.lens-pin.start h2{color:var(--teal)}
+.lens-cards{position:absolute;left:0;right:0;bottom:6vh}
+.lens-cards .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.lcard{background:rgba(255,255,255,.94);border-radius:var(--r);padding:28px 30px;will-change:transform,opacity}
+.lcard h3{font-size:24px;letter-spacing:-.03em}
+.lcard p{margin-top:10px;color:var(--soft);font-size:16px}
+@media (max-width:860px){
+ .lens{height:320vh}
+ .lens h2{top:13vh}
+ .lens-cards{bottom:5vh}
+ .lens-cards .wrap{grid-template-columns:1fr}
+ .js-on .lcard{grid-area:1/1}
+}
+html:not(.js-on) .lens{height:auto}
+html:not(.js-on) .lens-pin{position:relative;height:auto;min-height:100vh;padding-block:30vh 6vh}
+html:not(.js-on) .lens-cards{position:relative;bottom:auto;margin-top:8vh}
+html:not(.js-on) .lens h2{top:10vh}
+</style>
+<section class="lens" id="lens" aria-label="Почему к нам возвращаются">
+ <div class="lens-pin" id="lenspin">
+  <div class="lens-img" id="lensimg"><img src="img/dental-patient.webp" alt="Врач разговаривает с улыбающейся пациенткой в кресле" width="1000" height="1000" loading="lazy"></div>
+  <div class="lens-shade" id="lensshade"></div>
+  <h2>Почему к нам возвращаются</h2>
+  <div class="lens-cards"><div class="wrap">
+   <div class="lcard"><h3>Не больно</h3><p>Анестезия последнего поколения и аппликационный гель перед уколом. Не начинаем, пока не подействует.</p></div>
+   <div class="lcard"><h3>Без сюрпризов в цене</h3><p>После осмотра и снимка врач составляет план лечения с итоговой суммой. Она не меняется.</p></div>
+   <div class="lcard"><h3>Быстро</h3><p>Снимок, консультацию и лечение простого кариеса проводим за один визит.</p></div>
+  </div></div>
+ </div>
+</section>
+
+<style>
+.serv .wrap{display:grid;grid-template-columns:5fr 7fr;gap:clamp(36px,6vw,96px);align-items:start}
+.serv-side{position:sticky;top:110px}
+.serv-side .wipe{aspect-ratio:1/1;border-radius:var(--r)}
+.serv-side .wipe img{width:100%;height:100%;object-fit:cover}
+.serv-side p{margin-top:20px;color:var(--soft);font-size:15.5px}
+.rows{list-style:none;padding:0;margin-top:38px;border-top:1px solid var(--line)}
+.rows a{position:relative;display:grid;grid-template-columns:1fr auto 44px;gap:18px;align-items:center;padding:24px 16px 24px 0;border-bottom:1px solid var(--line);text-decoration:none;isolation:isolate;transition:padding .4s var(--ease)}
+.rows a::before{content:"";position:absolute;inset:0;background:var(--mist);transform:scaleY(0);transform-origin:bottom;transition:transform .4s var(--ease);z-index:-1;border-radius:14px}
+.rows a:hover{padding-left:20px}
+.rows a:hover::before{transform:scaleY(1)}
+.rows b{display:block;font:600 22px/1.2 Onest,sans-serif;letter-spacing:-.02em}
+.rows small{display:block;margin-top:4px;color:var(--soft);font-size:15px}
+.rows .pr{font-weight:600;white-space:nowrap}
+.rows .go{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .3s,border-color .3s,color .3s}
+.rows a:hover .go{background:var(--teal);border-color:var(--teal);color:#fff}
+.rows svg{width:16px;height:16px}
+@media (max-width:860px){.serv .wrap{grid-template-columns:1fr}.serv-side{position:static;order:2}.rows a{grid-template-columns:1fr auto;padding-right:0}.rows .go{display:none}.rows b{font-size:19px}}
+</style>
+<section class="sec serv" id="services">
+ <div class="wrap">
+  <div class="serv-side">
+   <div class="wipe" data-wipe><img src="img/dental-equipment.webp" alt="Стерильные инструменты на белом лотке" width="1000" height="1000" loading="lazy"></div>
+   <p>Инструменты проходят автоклав и вскрываются из индивидуальной упаковки при пациенте.</p>
+  </div>
+  <div>
+   <h2 class="h2" data-split>Услуги и цены</h2>
+   <p class="lead" data-reveal style="margin-top:20px">Первичная консультация с осмотром стоит 1 200 ₽ и бесплатна, если вы остаётесь на лечение.</p>
+   <ul class="rows">
+    <li data-reveal><a href="#book"><span><b>Профессиональная гигиена</b><small>ультразвук, Air Flow, полировка</small></span><span class="pr">от 4 500 ₽</span><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a></li>
+    <li data-reveal><a href="#book"><span><b>Лечение кариеса</b><small>с анестезией и световой пломбой</small></span><span class="pr">от 5 200 ₽</span><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a></li>
+    <li data-reveal><a href="#book"><span><b>Отбеливание</b><small>кабинетное, за один визит</small></span><span class="pr">от 14 000 ₽</span><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a></li>
+    <li data-reveal><a href="#book"><span><b>Имплантация под ключ</b><small>имплант, абатмент и коронка</small></span><span class="pr">от 48 000 ₽</span><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a></li>
+    <li data-reveal><a href="#book"><span><b>Брекеты и элайнеры</b><small>для взрослых и подростков</small></span><span class="pr">от 120 000 ₽</span><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a></li>
+    <li data-reveal><a href="#book"><span><b>Детский приём</b><small>адаптационный визит и лечение</small></span><span class="pr">от 2 800 ₽</span><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<style>
+.docs{background:var(--mist);overflow:hidden}
+.docs .wrap{display:grid;grid-template-columns:5fr 7fr;gap:clamp(36px,7vw,110px);align-items:center}
+.doc-pic{position:relative;max-width:420px}
+.doc-pic::before{content:"";position:absolute;width:92%;aspect-ratio:1;border-radius:50%;background:var(--mint);left:-16%;bottom:-9%;transform:scale(var(--k,1));will-change:transform}
+.doc-pic .wipe{position:relative;aspect-ratio:2/3;border-radius:var(--r)}
+.doc-pic .wipe img{width:100%;height:100%;object-fit:cover}
+.docs .who{margin-top:30px;font:600 24px/1.2 Onest,sans-serif;letter-spacing:-.02em}
+.docs .role{color:var(--soft);margin-top:4px}
+.team{list-style:none;padding:0;margin-top:36px;border-top:1px solid var(--line)}
+.team li{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.team b{font-weight:600}
+.team span{color:var(--soft);text-align:right}
+@media (max-width:860px){.docs .wrap{grid-template-columns:1fr}.doc-pic{max-width:300px;margin-left:10%}.team li{flex-direction:column;gap:2px}.team span{text-align:left}}
+</style>
+<section class="sec docs" id="doctors">
+ <div class="wrap">
+  <div class="doc-pic" id="docpic"><div class="wipe" data-wipe><img src="img/dental-doctor.webp" alt="Андрей Лебедев, главный врач клиники" width="880" height="1320" loading="lazy"></div></div>
+  <div>
+   <h2 class="h2" data-split>Врачи, которые всё объясняют</h2>
+   <p class="lead" data-reveal style="margin-top:22px">Перед лечением врач показывает снимок на экране, рассказывает, что видит, и предлагает варианты. Решение принимаете вы.</p>
+   <p class="who" data-reveal>Андрей Лебедев</p>
+   <p class="role" data-reveal>главный врач, терапевт и ортопед, стаж 19 лет</p>
+   <ul class="team">
+    <li data-reveal><b>Наталья Орлова</b><span>ортодонт, брекеты и элайнеры</span></li>
+    <li data-reveal style="--d:.06s"><b>Тимур Ахмедов</b><span>хирург-имплантолог</span></li>
+    <li data-reveal style="--d:.12s"><b>Ксения Белова</b><span>детский стоматолог</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<style>
+.clinic-top{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.clinic-top .lead{justify-self:end}
+.clinic-pic{aspect-ratio:16/8;border-radius:var(--r);overflow:hidden;will-change:transform}
+.clinic-pic img{width:100%;height:100%;object-fit:cover;object-position:center 62%}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:40px}
+.info h3{font-size:20px;letter-spacing:-.02em}
+.info p{margin-top:8px;color:var(--soft)}
+@media (max-width:860px){.clinic-top{grid-template-columns:1fr;gap:16px}.clinic-top .lead{justify-self:start}.clinic-pic{aspect-ratio:4/3}.info{grid-template-columns:1fr;gap:22px}}
+</style>
+<section class="sec" id="clinic">
+ <div class="wrap">
+  <div class="clinic-top">
+   <h2 class="h2" data-split>Клиника у метро</h2>
+   <p class="lead" data-reveal>Четыре кабинета, собственный рентген и компьютерный томограф. Все обследования делаем на месте, без направлений в другие центры.</p>
+  </div>
+  <div class="clinic-pic" id="clinicpic"><img src="img/dental-reception.webp" alt="Светлая зона ресепшен с мятными креслами" width="1000" height="1000" loading="lazy"></div>
+  <div class="info">
+   <div data-reveal><h3>Как добраться</h3><p>Пять минут пешком от метро «Сокол». Вход со двора, первый этаж.</p></div>
+   <div data-reveal style="--d:.08s"><h3>Парковка</h3><p>Шесть мест для пациентов во дворе, бесплатно на время приёма.</p></div>
+   <div data-reveal style="--d:.16s"><h3>Оплата</h3><p>Картой, наличными или в рассрочку без переплаты на срок до года.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.book{background:var(--teal);color:#fff}
+.book .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,7vw,110px);align-items:start}
+.book .lead{color:rgba(255,255,255,.72);margin-top:22px}
+.book-pic{width:210px;aspect-ratio:1;border-radius:50%;overflow:hidden;margin-top:44px;box-shadow:0 0 0 10px rgba(167,222,208,.18)}
+.book-pic img{width:100%;height:100%;object-fit:cover}
+.book .btn{--btn-bg:#A7DED0;--btn-ink:#0E3F3C;--btn-hover:#fff}
+.done h3{font-size:36px}
+.done p{margin-top:14px;color:rgba(255,255,255,.72);max-width:24em}
+@media (max-width:860px){.book .wrap{grid-template-columns:1fr}.book-pic{width:150px;margin-top:30px}}
+</style>
+<section class="sec book" id="book">
+ <div class="wrap">
+  <div>
+   <h2 class="h2" data-split>Запишитесь на приём</h2>
+   <p class="lead" data-reveal>Администратор перезвонит в течение 30 минут в рабочее время, подберёт врача и удобное окно.</p>
+   <div class="book-pic" data-reveal style="--d:.1s"><img src="img/dental-smile.webp" alt="Пациент смеётся в стоматологическом кресле" width="1000" height="1000" loading="lazy"></div>
+  </div>
+  <div id="bookbox" data-reveal style="--d:.15s">
+   <form class="form" id="form" novalidate>
+    <div class="two">
+     <label>Имя<input name="name" autocomplete="given-name" placeholder="Как к вам обращаться" required></label>
+     <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></label>
+    </div>
+    <label>Что беспокоит
+     <select name="service"><option>Нужна консультация</option><option>Болит зуб</option><option>Гигиена и отбеливание</option><option>Имплантация</option><option>Брекеты или элайнеры</option><option>Запись ребёнка</option></select>
+    </label>
+    <label>Удобный день<input name="day" type="date"></label>
+    <button class="btn" type="submit">Отправить заявку</button>
+    <p class="fine" id="formmsg" role="status">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+   </form>
+   <div class="done" tabindex="-1" id="done">
+    <h3>Спасибо, заявка принята</h3>
+    <p>Мы перезвоним в течение 30 минут. Это демонстрационная версия сайта, поэтому на самом деле заявка никуда не отправляется.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.foot{padding-block:64px 32px}
+.foot .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.foot .logo{font-size:34px}
+.foot h4{font:500 14.5px/1.4 Onest,sans-serif;color:var(--soft);margin-bottom:12px}
+.foot p,.foot a{font-size:16px;line-height:1.7;text-decoration:none}
+.foot a:hover{color:var(--accent)}
+.foot .tag{color:var(--soft);max-width:19em;margin-top:14px}
+.foot .lic{grid-column:1/-1;margin-top:30px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media (max-width:860px){.foot .wrap{grid-template-columns:1fr 1fr}.foot .wrap>div:first-child{grid-column:1/-1}}
+</style>
+<footer class="foot" id="contacts">
+ <div class="wrap">
+  <div><a class="logo" href="#top"><i></i>Мята</a><p class="tag">Стоматология для взрослых и детей. Имеются противопоказания, необходима консультация специалиста.</p></div>
+  <div><h4>Адрес</h4><p>Москва, ул. Тихая, 12<br>м. Сокол, 5 минут пешком</p></div>
+  <div><h4>Часы работы</h4><p>Пн–Сб с 9:00 до 21:00<br>Вс с 10:00 до 18:00</p></div>
+  <div><h4>Связь</h4><p><a href="tel:+74950000000">+7 (495) 000-00-00</a><br><a href="mailto:hello@myata-dent.example">hello@myata-dent.example</a></p></div>
+  <p class="lic demo-note"><span>© 2026 Стоматология «Мята»</span><span>Демо-концепт сайта. Название, адрес, цены, врачи и цифры вымышлены.</span></p>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(!reduce) root.classList.add('js-on');
+ requestAnimationFrame(function(){setTimeout(function(){root.classList.add('loaded')},80)});
+ function clamp(v){return v<0?0:v>1?1:v}
+ var U=window.U={reduce:reduce,clamp:clamp,frame:null,resize:null,
+  ease:function(t){return 1-Math.pow(1-t,3)},
+  easeIO:function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2},
+  // progress of a tall section with a sticky child: 0 when it pins, 1 when it releases
+  pin:function(el,vh){var r=el.getBoundingClientRect();return {p:clamp(-r.top/Math.max(1,r.height-vh)),on:r.bottom>0&&r.top<vh,r:r}},
+  // progress of an element travelling through the viewport: 0 entering at the bottom, 1 leaving at the top
+  pass:function(el,vh){var r=el.getBoundingClientRect();return {p:clamp((vh-r.top)/(vh+r.height)),on:r.bottom>0&&r.top<vh,r:r}},
+  words:function(el){var out=[],t=el.textContent;el.setAttribute('aria-label',t);el.textContent='';
+   t.split(' ').forEach(function(w,i,a){var s=document.createElement('span');s.setAttribute('aria-hidden','true');s.textContent=w;el.appendChild(s);out.push(s);if(i<a.length-1)el.appendChild(document.createTextNode(' '))});return out},
+  fmt:function(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+ };
+
+ // headings split into letters; words stay whole so lines wrap normally
+ if(!reduce) document.querySelectorAll('[data-split]').forEach(function(h){
+  var text=h.textContent, c=0; h.setAttribute('aria-label',text); h.textContent='';
+  text.split(' ').forEach(function(word,wi,arr){
+   var wd=document.createElement('span'); wd.className='wd'; wd.setAttribute('aria-hidden','true');
+   word.split('').forEach(function(ch){var sp=document.createElement('span');sp.className='ch';sp.style.setProperty('--c',c++);sp.textContent=ch;wd.appendChild(sp)});
+   h.appendChild(wd); if(wi<arr.length-1) h.appendChild(document.createTextNode(' '));
+  });
+ });
+
+ // numbers that count up once they are seen (the HTML already holds the final value)
+ function count(el){
+  var to=+el.dataset.count, t0=performance.now(), dur=1500;
+  (function step(now){var k=clamp((now-t0)/dur);el.textContent=U.fmt(to*U.ease(k));if(k<1)requestAnimationFrame(step)})(t0);
+ }
+
+ var items=document.querySelectorAll('[data-reveal],[data-wipe],[data-split],[data-count]');
+ if('IntersectionObserver' in window && !reduce){
+  document.querySelectorAll('[data-count]').forEach(function(el){el.textContent='0'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');if(e.target.dataset.count)count(e.target);io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px',threshold:.08});
+  items.forEach(function(el){io.observe(el)});
+ } else items.forEach(function(el){el.classList.add('in')});
+
+ // mobile menu
+ var burger=document.getElementById('burger'), nav=document.getElementById('nav');
+ function menu(open){document.body.classList.toggle('menu-open',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');document.body.style.overflow=open?'hidden':''}
+ burger.addEventListener('click',function(){menu(!document.body.classList.contains('menu-open'))});
+ nav.addEventListener('click',function(e){if(e.target.closest('a')) menu(false)});
+ addEventListener('keydown',function(e){if(e.key==='Escape') menu(false)});
+
+ // request form (demo: nothing is sent anywhere)
+ var form=document.getElementById('form');
+ if(form){
+  var msg=document.getElementById('formmsg'), nameEl=form.querySelector('[name=name]'), phoneEl=form.querySelector('[name=phone]');
+  form.addEventListener('submit',function(e){
+   e.preventDefault();
+   if(!nameEl.value.trim()){msg.textContent='Напишите, как к вам обращаться.';nameEl.focus();return}
+   if(phoneEl.value.replace(/\D/g,'').length<10){msg.textContent='Проверьте номер телефона: в нём должно быть не меньше 10 цифр.';phoneEl.focus();return}
+   document.getElementById('bookbox').classList.add('sent');
+   document.getElementById('done').focus();
+  });
+ }
+})();
+
+</script>
+<script>
+(function(){
+ var U=window.U, clamp=U.clamp;
+ var heroImg=document.getElementById('heroimg'), hero=document.getElementById('top'),
+     lens=document.getElementById('lens'), pin=document.getElementById('lenspin'), limg=document.getElementById('lensimg'), shade=document.getElementById('lensshade'),
+     cards=[].slice.call(document.querySelectorAll('.lcard')),
+     docpic=document.getElementById('docpic'), clinic=document.getElementById('clinicpic');
+ U.frame=function(vh,vw,wide){
+  if(wide) heroImg.style.transform='translateY('+(clamp(scrollY/hero.offsetHeight)*8).toFixed(2)+'%)';
+  // the round photo opens until it fills the screen, then the reasons arrive
+  var L=U.pin(lens,vh);
+  if(L.on){
+   var p=L.p, r0=Math.min(vw,vh)*(wide?.2:.27), r1=Math.hypot(vw,vh)*.62, k=U.easeIO(clamp(p/.44));
+   limg.style.clipPath='circle('+(r0+(r1-r0)*k).toFixed(1)+'px at 50% '+(57-k*7).toFixed(2)+'%)';
+   shade.style.opacity=clamp((p-.2)/.2).toFixed(3);
+   pin.classList.toggle('start',p<.27);
+   cards.forEach(function(c,i){
+    var a=.44+i*.17, o=clamp((p-a)/.09);
+    if(!wide && i<2) o*=1-clamp((p-(a+.15))/.05);
+    c.style.opacity=o.toFixed(3);
+    c.style.transform='translateY('+((1-U.ease(clamp((p-a)/.12)))*46).toFixed(1)+'px)';
+   });
+  }
+  var D=U.pass(docpic,vh); if(D.on) docpic.style.setProperty('--k',(.55+.45*U.ease(clamp(D.p/.55))).toFixed(3));
+  var C=U.pass(clinic,vh);
+  if(C.on){var c=U.ease(clamp(C.p/.5));clinic.style.transform='scale('+(.84+.16*c).toFixed(4)+')';clinic.style.borderRadius=(70-42*c).toFixed(0)+'px'}
+ };
+})();
+</script>
+<script>
+(function(){
+ var U=window.U, head=document.getElementById('head'), tick=false;
+ function frame(){
+  head.classList.toggle('stuck',scrollY>40);
+  if(!U.reduce && U.frame) U.frame(innerHeight,innerWidth,innerWidth>860);
+  tick=false;
+ }
+ function ask(){if(!tick){tick=true;requestAnimationFrame(frame)}}
+ function redo(){if(U.resize) U.resize(innerHeight,innerWidth,innerWidth>860);frame()}
+ addEventListener('scroll',ask,{passive:true});
+ addEventListener('resize',redo);
+ addEventListener('load',redo);
+ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(redo);
+ redo();
+})();
+
+</script>
+</body>
+</html>
